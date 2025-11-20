@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { collection, query, where, orderBy, limit, onSnapshot, updateDoc, doc } from 'firebase/firestore';
+import { collection, query, where, limit, onSnapshot, updateDoc, doc } from 'firebase/firestore';
 import { db } from '../firebaseConfig';
 
 function AdminPage() {
@@ -15,12 +15,7 @@ function AdminPage() {
 
   // 실시간 요청 목록 가져오기
   useEffect(() => {
-    const q = query(
-      collection(db, 'requests'),
-      where('status', '==', 'pending'),
-      orderBy('createdAt', 'desc'),
-      limit(50)
-    );
+    const q = query(collection(db, 'requests'), where('status', '==', 'pending'), limit(50));
 
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const requestsList = snapshot.docs.map((doc) => ({
